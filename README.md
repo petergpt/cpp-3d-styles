@@ -20,19 +20,19 @@ swing into view, then reveal one bicycle waiting at the gate.
 
 ## Give the repository to an agent
 
-An agent with access to this repository can start from a description. Copy this into your chat.
+Copy this into a chat with an agent that can read the repository. You can also attach the [standalone skill (33 MB)](https://github.com/petergpt/cpp-3d-styles/releases/download/v1.0.0/code-to-video-cpp.zip).
 
 ```text
-Use https://github.com/petergpt/cpp-3d-styles for this project.
-Follow AGENTS.md in that repository.
+Use the attached Code to Video (C++) skill or open
+https://github.com/petergpt/cpp-3d-styles and follow AGENTS.md.
 Find three looks for a paper theatre lit by a single lamp.
 Tell me how each would move. Recommend one and show me its
 recipe before we render anything.
 ```
 
-If your agent cannot open the private repository, give it the copied recipe and the **C++ source** from the menu beside **Copy recipe**.
+Already chose a look? Give your agent the copied recipe and the **C++ source** from the menu beside **Copy recipe**.
 
-The [Code to Video (C++) skill](skills/code-to-video-cpp/SKILL.md) is included. The agent can work directly in the checkout or use the entire `skills/code-to-video-cpp` folder as a standalone skill.
+The [skill](skills/code-to-video-cpp/SKILL.md) searches locally. It returns up to three matches and opens one recipe at a time. The standalone ZIP includes every C++ project and two example videos.
 
 <details>
 <summary>Try the code yourself</summary>
