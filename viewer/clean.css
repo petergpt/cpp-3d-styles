@@ -1,0 +1,167 @@
+/* Keep the artwork and the recipe within one reachable frame. */
+#wordmark {letter-spacing:-.054em}
+#wordmark em {margin:0}
+#mast #origin {gap:11px}
+#scopes #saved {gap:7px}
+#scopes #saved em {font-style:normal}
+#scopes #saved[aria-pressed=true] span {color:currentColor;opacity:.85}
+#scopes #saved svg {display:block;flex:none;stroke-width:1.75;width:16px;height:16px}
+#scopes button {line-height:1;align-items:center}
+#scopes #saved[aria-pressed=true] svg {fill:currentColor;stroke:currentColor}
+#bookTools {display:flex;align-items:center;justify-content:center;gap:4px;padding:4px 6px 4px 14px;flex-wrap:wrap;margin:0 auto;color:#c4c4cb;font-size:13px;line-height:1.3;border-radius:24px}
+#bookInfo {margin:0 8px 0 0}
+#bookTools button {min-height:33px;display:inline-flex;align-items:center;font-size:13px;padding:0 10px;gap:5px;line-height:1;border-radius:20px;color:var(--ink);font-weight:500}
+#bookTools button:hover {background:#ffffff15;color:var(--gold)}
+#bookTools button svg {width:15px;height:15px}
+#bookTools #loadOld {color:var(--gold)}
+#bookTools button:disabled {display:none}
+#bookTools #downloadMarks span {margin-left:-2px}
+#activeRow:has(#bookTools:not([hidden])) {flex-direction:column;gap:5px}
+.book[aria-busy=true] {opacity:.54}
+#toast {display:flex;align-items:center;justify-content:center;gap:10px;border-radius:20px;line-height:1.28;max-width:calc(100vw - 32px);width:max-content;bottom:calc(var(--bottom) + 60px);box-shadow:0 3px 14px #0006}
+#toast button {font-size:inherit;min-height:28px;line-height:1.16;text-decoration:underline;text-underline-offset:3px}
+#dock #mix {width:auto;border-radius:40px;gap:7px;font-weight:600;letter-spacing:-.012em;padding:0 17px 0 14px;transition:box-shadow .2s,background .2s,transform .18s}
+#dock #mix.charged {box-shadow:0 0 0 6px #ffdb8655,0 0 38px #ffdb8680;transform:scale(1.09);background:#ffeac1}
+#hint {text-shadow:0 1px 5px #000;color:#eeede7dd;background:#0d0d10ad;padding:7px 14px;border-radius:20px;bottom:calc(var(--bottom) + 60px)}
+#player:not(:fullscreen) #screening {width:min(84vw,1570px,(100dvh - 194px)*16/9);max-width:calc(100vw - 146px);top:10px}
+#player:not(:fullscreen) #screening:has(#notes:not([hidden])) {width:min(88vw,1680px);top:10px}
+#player:not(:fullscreen) #stage:has(#notes:not([hidden])) {height:min(calc(100dvh - 194px),(((88vw - 364px)*.5625) + 20px));min-height:min(56dvh,500px)}
+#player #return {top:-49px}
+#player:not(:fullscreen) #return {width:40px;height:40px}
+#player #counter {display:none}
+#player header {min-height:74px;gap:14px;padding:12px var(--bar) 15px}
+#player #heading {display:flex;align-items:baseline;gap:13px;min-width:0;flex:1;align-self:center}
+#player #heading .num {display:inline;color:var(--gold);font-size:clamp(15px,1.42vw,22px);font-weight:400;font-variant-numeric:tabular-nums;letter-spacing:-.035em;line-height:1.15}
+#player #filmName {font-size:clamp(22px,2.05vw,34px);min-width:0;overflow-wrap:anywhere}
+#player .ctrl {gap:14px;min-height:0;height:43px;border-color:#ffffff17}
+/* Use one affordance over every size of moving picture. */
+#previewHeart,.tile .book,#player #saveCurrent {
+ position:absolute;z-index:5;right:8px;top:8px;display:grid;place-items:center;
+ width:36px;height:36px;min-height:0;min-width:0;padding:0;margin:0;border-radius:50%;
+ color:#fff;background:rgba(13,13,18,.65);box-shadow:inset 0 0 0 1px #fff2,0 1px 6px #0002;
+ transition:color .15s,background .15s;touch-action:manipulation;-webkit-tap-highlight-color:transparent
+}
+#previewHeart {top:0;left:0;right:auto;z-index:6;will-change:transform}
+#player #saveCurrent {width:42px;height:42px;top:12px;right:12px;z-index:2}
+#player:fullscreen #saveCurrent {right:66px}
+#previewHeart svg,.tile .book svg,#player #saveCurrent svg {width:19px;height:19px;pointer-events:none;stroke-width:1.85}
+#player #saveCurrent svg {width:22px;height:22px}
+#previewHeart:hover,.tile .book:hover,#player #saveCurrent:hover {color:#fff;background:#141419df}
+#previewHeart[aria-pressed=true],.tile .book[aria-pressed=true],#player #saveCurrent[aria-pressed=true] {color:var(--gold);background:#16161bd9}
+@media (prefers-reduced-motion:no-preference) {
+ .book[aria-pressed=true] svg {animation:heartBeat .3s ease-out}
+ @keyframes heartBeat {0%{transform:scale(.85)}40%{transform:scale(1.19)}100%{transform:scale(1)}}
+}
+@media (pointer:coarse){
+ #previewHeart,.tile .book {width:44px;height:44px}
+ #previewHeart svg,.tile .book svg {width:21px;height:21px}
+ #map {-webkit-touch-callout:none;-webkit-user-select:none}
+}
+#player #actions {display:flex;gap:12px;align-items:center}
+#recipeButton {display:inline-flex;align-items:center;position:relative;border-radius:28px;background:var(--gold)}
+#player #agentCopy,#player #detail {font-size:14px;gap:8px;font-weight:600;border:0;border-radius:28px 0 0 28px;background:transparent;color:#201d18;flex:none;line-height:1;height:42px;padding:0 15px 0 18px;min-height:0;width:auto;margin:0}
+#player #recipeButton .copied {color:#142212}
+#recipeButton:has(.copied) {background:#cdefc8}
+#player #recipeButton button:hover,#player #recipeButton button[aria-expanded=true] {background:#00000010}
+#player #detail {padding:0 13px 0 10px;border-radius:0 28px 28px 0;position:relative;min-width:39px}
+#player #detail:before {content:"";height:20px;width:1px;position:absolute;left:0;top:50%;transform:translateY(-50%);background:#19130942}
+#player #detail svg {width:15px;height:15px;stroke-width:2.15;transition:transform .18s}
+#player #detail[aria-expanded=true] svg {transform:rotate(180deg)}
+#player #recipeButton button:focus-visible {outline:2px solid white;outline-offset:2px}
+#player #notes {background:#19191d;line-height:1.54;min-width:0}
+#player #notes #shareLine {gap:9px;display:flex;align-items:center;flex-wrap:wrap;margin-top:18px}
+#player #shareLine>* {border:1px solid #ffffff2e;display:flex;flex:0 0 auto;align-items:center;gap:7px;padding:8px 12px;margin:0;min-height:36px;font-size:13px;line-height:1;border-radius:22px;color:var(--ink)}
+#player #shareLine>*:hover {color:var(--gold);border-color:currentColor}
+#player #notes textarea {width:100%;height:160px;background:#0e0e12;color:#fafafa}
+#player #closeNotes {min-width:35px;min-height:35px;position:sticky;top:0;background:#28282d;border-radius:50%;z-index:1}
+#player:fullscreen #return {top:12px}
+#player:fullscreen #stage {flex:1}
+@media (max-width:1050px) {
+ #wordmark {font-size:24px}
+ #player #actions {gap:7px}
+ #player #filmName {font-size:22px}
+}
+@media (max-width:935px) {
+ #scopes button {padding-inline:11px}
+ #dock #mix span {display:none}
+ #dock #mix {width:40px;padding:0}
+ #wordmark {font-size:21px}
+}
+@media (max-width:800px) {
+ #bookTools {font-size:12px;gap:1px}
+ #bookTools #downloadMarks span {display:none}
+ #player #heading {gap:9px}
+ #player #actions {gap:4px}
+ #player:not(:fullscreen) #screening {width:calc(100vw - 126px);max-width:calc(100vw - 126px)}
+ #player:not(:fullscreen) #stage:has(#notes:not([hidden])) {height:min(67dvh,calc(100dvh - 213px));min-height:0;flex-direction:column}
+ #player:not(:fullscreen) #stage:has(#notes:not([hidden])) #notes {height:auto;flex:1 1 0%;width:100%}
+ #player:not(:fullscreen) #stage:has(#notes:not([hidden])) #pair {height:auto;flex:0 0 min(32dvh,52vw)}
+}
+@media(max-width:700px),(max-height:625px) {
+ #player:not(:fullscreen) #screening,#player:not(:fullscreen) #screening:has(#notes:not([hidden])) {width:calc(100vw - 22px);max-width:none;top:12px}
+ #player:not(:fullscreen) #return {top:-51px;right:0}
+ #player #counter {display:none}
+ #player #heading .num {font-size:15px}
+ #player header {gap:9px;min-height:62px;padding:11px var(--bar) 13px}
+ #player #filmName {font-size:20px;line-height:1.13}
+ #player #agentCopy {font-size:13px;padding:0 12px 0 16px}
+ #player .ctrl {height:42px;gap:8px}
+ #player #agentCopy svg {display:block}
+}
+@media(max-width:545px) {
+ #mast,#finder {gap:5px}
+ #origin .seal {width:37px;height:30px}
+ #scopes {padding:3px}
+ #scopes button {padding-inline:9px;font-size:13px}
+ #scopes #saved {gap:6px;padding-inline:11px}
+ #scopes #saved em {display:none}
+ #scopes #saved span:not([hidden]) {display:inline}
+ #scopes #every {gap:5px}
+ #dock #mix {width:36px;height:36px}
+ #hint {display:flex;bottom:calc(var(--bottom) + 74px);font-size:12px;gap:6px}
+ #bookTools {padding:3px 7px 3px;max-width:100%;border-radius:19px}
+ #bookInfo {margin:0 4px}
+ #bookTools button {padding-inline:7px;min-height:34px;font-size:12px}
+ #bookTools button svg {width:14px;height:14px}
+ #player header {display:grid;grid-template-columns:1fr;gap:9px;padding:14px 16px 15px}
+ #player #heading {width:100%}
+ #player #filmName {font-size:clamp(21px,5.8vw,25px)}
+ #player #actions {width:100%}
+ #player #saveCurrent {top:8px;right:8px}
+ #player #recipeButton {width:100%;border-radius:27px}
+ #player #agentCopy {flex:1;height:44px;font-size:14px;padding-left:50px}
+ #player #detail {width:50px;height:44px}
+ #player #stamp {display:inline-block;font-size:12px}
+ #player .ctrl {padding-inline:14px}
+ #player #notes {padding:15px 17px;font-size:14px}
+ #player:not(:fullscreen) #stage:has(#notes:not([hidden])) {height:calc(100dvh - 290px - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:160px}
+ #player:not(:fullscreen) #stage:has(#notes:not([hidden])) #pair {flex-basis:min(26dvh,51vw)}
+ #player #closeNotes {width:38px;height:38px}
+}
+@media(max-width:374px) {
+ #scopes button {padding-inline:7px;font-size:12px}
+ #mast #origin {display:none}
+ #scopes #every span {display:inline}
+ #bookInfo {flex-basis:100%;text-align:center;line-height:1.7}
+ #player .ctrl {padding-inline:9px}
+}
+@media(max-height:625px) and (orientation:landscape){
+ #player:not(:fullscreen) #screening {top:0;width:min(81vw,(100dvh - 103px)*16/9)}
+ #player:not(:fullscreen) #screening:has(#notes:not([hidden])) {width:calc(100vw - 110px);top:0}
+ #player:not(:fullscreen) #stage:has(#notes:not([hidden])) {height:calc(100dvh - 106px);min-height:0;flex-direction:row}
+ #player:not(:fullscreen) #stage:has(#notes:not([hidden])) #pair {flex:1 1 0%;height:100%}
+ #player:not(:fullscreen) #stage:has(#notes:not([hidden])) #notes {height:100%;flex:0 0 46%;width:auto;padding:14px}
+ #player #return,#player:not(:fullscreen) #return {top:0;right:-45px;height:38px;width:38px}
+ #player header {display:flex;min-height:48px;padding:5px 12px;gap:6px}
+ #player #heading {gap:6px}
+ #player #filmName {font-size:17px}
+ #player #heading .num {font-size:13px}
+ #player #saveCurrent {width:36px;height:36px;top:8px;right:8px}
+ #player #agentCopy,#player #detail {height:36px;font-size:13px}
+ #player #agentCopy {padding-inline:11px}
+ #player .ctrl {height:34px}
+ #player .ctrl button {min-height:29px}
+ #player #agentCopy svg,#hint {display:none}
+ #bookTools {padding-block:2px}
+}
+@media(prefers-reduced-motion:reduce){#dock #mix,#player #detail svg {transition:none}}

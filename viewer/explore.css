@@ -1,0 +1,21 @@
+#notes{width:clamp(330px,29%,466px)}
+#copy h3{font-size:26px}
+#copy h4{margin:17px 0 4px;font-size:14px}
+#copy p{font-size:14.5px;line-height:1.48}
+#copy .mini{color:#abb0a3;font-size:13px;line-height:1.65;margin:0 0 6px}
+#copy .block{padding:11px 0 3px;margin-top:12px;border-top:1px solid #3c3d38}
+#copy .links{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;margin:15px 0 0}
+#copy a,#copy button{font-size:14px;line-height:1.45;margin:0;color:#f4f1e6}
+#copy a:hover,#copy button:hover{color:var(--gold)}
+#copy .primary{font-weight:500;background:#eee9dd;color:#24231c;border-radius:6px;padding:8px 12px}
+#copy .primary:hover{background:#ffda9d}
+#copy button svg,#copy .links a svg{width:16px;height:16px}
+#copy .diagnose{margin-top:12px;color:var(--gold)}
+#copy .code{font:13px/1.45 ui-monospace,Menlo,monospace;color:#c7c9bc;overflow-wrap:anywhere}
+#copy textarea{font:13px/1.5 ui-monospace,monospace;width:100%;padding:9px;border:1px solid #53564e;border-radius:7px;margin-top:12px;background:#10110f}
+#copy details{padding-top:10px;margin-top:14px;border-top:1px solid #383a33}
+#copy details summary{cursor:pointer;color:#edeadd;font-size:15px}
+#copy summary:hover{color:var(--gold)}
+@media(max-width:800px){#notes{width:100%}}
+.tile {contain:layout style;content-visibility:auto;contain-intrinsic-block-size:auto calc(14vw + 30px)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:0s!important;animation-duration:0s!important}}

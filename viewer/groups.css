@@ -1,0 +1,58 @@
+#facetButton span{display:none}
+@media(min-width:956px){
+ #facetButton{width:auto;gap:7px;padding-inline:15px 17px;border-radius:0 24px 24px 0;font-size:14px}
+ #facetButton span{display:inline}
+}
+#facets.panel{overflow:hidden}
+#facetChoices{scroll-padding:15px}
+.quickChoices{display:flex;flex-wrap:wrap;gap:7px;padding:14px 0;border-bottom:1px solid var(--hair)}
+.quickChoices .facetLine{padding:0;border:0}
+#technical summary{display:flex;justify-content:space-between;align-items:center;color:#cccdd1;font-size:14px;cursor:pointer;padding:15px 0;list-style:none}
+#technical summary:hover,#technical[open] summary{color:var(--gold)}
+#technical summary::-webkit-details-marker{display:none}
+#technical summary::after{content:'+';font-size:20px;line-height:1}
+#technical[open] summary::after{content:'−'}
+#technical[open] .facetLine:first-of-type{padding-top:4px}
+.facetLine button:disabled{opacity:.31}
+.facetLine button[aria-pressed=true] small{color:inherit}
+#browse #sorts{width:min(387px,calc(100vw - 26px));display:grid;grid-template-columns:1fr 1.12fr;padding:9px;gap:6px;max-height:calc(100dvh - var(--bottom) - 112px);text-align:left}
+#sorts h3{font-size:13px;line-height:1.1;padding:10px 12px;color:#acacb5;font-weight:500;margin:0}
+#sorts>div+div{border-left:1px solid var(--hair);padding-left:6px}
+#sorts button{font-size:14px;gap:4px}
+#sorts button svg{flex:none}
+.indexHeading{grid-column:1/-1;font:normal clamp(24px,2.25vw,36px)/1.2 Georgia,serif;letter-spacing:-.038em;margin:8px 0 0}
+.indexHeading:not(:first-child){margin-top:29px}
+#islands .islandTag{position:absolute;top:0;left:0;white-space:nowrap;min-height:27px;gap:7px;pointer-events:auto;max-width:238px;
+ font-size:clamp(12px,1.04vw,16px);font-weight:500;line-height:1.15;color:#f9f6ef;text-shadow:0 1px 5px #000,0 0 9px #000;
+ border-radius:20px;padding:5px 10px;transition:background .2s,color .2s;touch-action:manipulation}
+#islands .islandTag:hover,#islands .islandTag:focus-visible{color:var(--gold);background:#1c1c22ed}
+.islandTag small{font-size:.8em;color:#cccdd3}
+#activeRow #labels{max-height:76px;overflow-y:auto;overscroll-behavior:contain}
+#labels button{max-width:min(460px,80vw)}
+#labels svg{flex:none}
+#resetFacets:disabled{opacity:.4}
+@media(max-width:940px){
+ #islands .islandTag{font-size:12px;gap:4px;padding:3px 4px}
+ #islands .islandTag small{display:none}
+}
+@media(max-width:800px){
+ #browse #sorts{position:fixed;bottom:calc(var(--bottom) + 62px);right:auto;left:50%;transform:translateX(-50%)}
+}
+@media(max-width:620px){
+ #islands .islandTag{font-size:11px}
+ #facetChoices{padding:0 14px}
+ .facetLine{padding:14px 0}
+ .facetLine button{padding:5px 10px;font-size:13px}
+ .facetLine small{font-size:11px}
+ .facetLine h3{margin-bottom:9px}
+ #sorts button{font-size:13px;padding:11px 8px}
+ #browse #sorts{padding:7px}
+ #sorts h3{padding:9px 8px}
+ #labels button,#resultCount:not(:empty){font-size:12px!important;min-height:25px;padding:4px 8px}
+}
+@media(max-width:356px){
+ #sorts button{font-size:12px;padding:10px 4px}
+ #browse #sorts{gap:3px;padding:5px}
+ #sorts>div+div{padding-left:3px}
+}
+@media(prefers-reduced-motion:reduce){#wall *{animation:none!important;transition:none!important}}

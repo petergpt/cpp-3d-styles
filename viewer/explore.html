@@ -1,0 +1,75 @@
+<header id="mast">
+ <button id="origin" title="C++ 3D Styles · Home" aria-label="C++ 3D Styles, home">
+  <svg class="seal" viewBox="0 0 52 40" aria-hidden="true">
+   <path class="braces" d="M10 9 1.9 20 10 31M42 9l8.1 11L42 31"/>
+   <g class="block" stroke="none">
+    <path fill="#ffdf96" d="m26 4 13.9 8L26 20l-13.9-8Z"/>
+    <path fill="#ffb954" d="M12.1 12 26 20v16l-13.9-8Z"/>
+    <path fill="#e67636" d="M39.9 12 26 20v16l13.9-8Z"/>
+   </g>
+  </svg>
+  <span id="wordmark">C<span>++</span> <em>3D Styles</em></span>
+ </button>
+ <div id="scopes" class="glass" role="group" aria-label="Collection">
+  <button id="every" aria-pressed="true">All <span></span></button>
+  <button id="saved" aria-pressed="false" aria-label="Bookmarks"><i data-i="bookmark"></i><em>Bookmarks</em><span></span></button>
+ </div>
+ <nav id="finder" aria-label="Find a style">
+  <div id="findTools" class="glass">
+   <div id="searchBox"><i data-i="search"></i><input id="query" type="search" autocomplete="off" spellcheck="false" aria-label="Search styles, subjects or numbers" placeholder="Search"><kbd>/</kbd><button id="erase" hidden aria-label="Clear search" type="button"><i data-i="close"></i></button></div>
+   <button id="facetButton" aria-label="Filters" title="Filter styles" aria-controls="facets" aria-expanded="false"><i data-i="sliders"></i><span>Filters</span><strong id="nFilters" hidden></strong></button>
+  </div>
+  <div class="more">
+   <button id="more" class="glass" aria-expanded="false" aria-controls="menu" aria-label="More options" title="More options"><i data-i="dots"></i></button>
+   <div id="menu" class="panel" hidden>
+    <button id="allPlay"><i data-i="play"></i>Play all</button>
+    <button id="examples" hidden><i data-i="compare"></i>Same style, new subject</button>
+    <button id="listMode"><i data-i="grid"></i>Browse as index</button>
+    <button id="mapMode"><i data-i="map"></i>Back to canvas</button>
+    <hr>
+    <button id="export"><i data-i="down"></i>Download bookmarks</button><button id="import" title="Add bookmarks from a downloaded JSON file"><i data-i="up"></i>Restore bookmarks…</button>
+    <a href="viewer/media/source.zip" download id="sources"><i data-i="code"></i>Get all C++ source</a>
+    <hr>
+    <button id="keys"><i data-i="keys"></i>Keyboard shortcuts</button>
+
+   </div>
+  </div>
+ </nav>
+</header>
+<div id="activeRow">
+ <div id="bookTools" hidden class="glass"><span id="bookInfo"></span><button id="loadOld" hidden></button><button id="downloadMarks" title="Download bookmarks as a JSON file"><i data-i="down"></i>Download<span> bookmarks</span></button></div>
+ <div id="labels" hidden></div>
+ <span id="resultCount" aria-live="polite"></span>
+</div>
+<div id="facets" class="panel" hidden>
+ <div class="panelHeading"><h3>Filter styles</h3><button id="resetFacets">Clear filters</button></div>
+ <div id="facetChoices"><details id="technical"><summary>Technique, camera &amp; movement</summary></details></div>
+ <div id="finishFilter"><button id="useFacets">Show styles</button></div>
+</div>
+<div id="cloud" hidden>
+ <canvas id="map" aria-label="Drag to explore. Scroll or pinch to zoom. Use arrows to choose, Enter to play, B to bookmark. Hold a style to preview it on touchscreens." tabindex="0"></canvas>
+ <div id="islands"></div>
+ <div id="lens" hidden aria-hidden="true"><video playsinline muted loop preload="none"></video></div>
+ <div id="locate" hidden></div>
+ <button id="previewHeart" class="book" type="button" aria-label="Bookmark style" hidden><i data-i="bookmark"></i></button>
+ <div id="hint">Drag to explore <b></b> Scroll to zoom</div>
+</div>
+<div id="grid" hidden></div>
+<nav id="browse" aria-label="Arrange styles">
+ <div id="motionTools" class="glass"><button id="motion" title="Pause motion (Space)" aria-label="Pause motion" aria-pressed="true"><i data-i="pause"></i></button>
+ <button id="room" aria-label="Enter fullscreen" title="Fullscreen (F)"><i data-i="full"></i></button></div>
+ <div id="dock" class="glass">
+  <div id="forms" role="group" aria-label="Surface">
+   <button id="globe" data-form="globe" aria-pressed="true" aria-keyshortcuts="1" aria-label="Globe" data-tip="Globe"><i data-i="globe"></i></button>
+   <button id="bubbles" data-form="bubbles" aria-pressed="false" aria-keyshortcuts="2" aria-label="Bubbles" data-tip="Bubbles"><i data-i="bubbles"></i></button>
+   <button id="drift" data-form="drift" aria-pressed="false" aria-keyshortcuts="3" aria-label="Drift" data-tip="Drift"><i data-i="drift"></i></button>
+  </div>
+  <div id="sortBox"><button id="sortButton" aria-controls="sorts" aria-expanded="false"><i data-i="group"></i><span>Group by</span><i data-i="chev"></i></button><div id="sorts" class="panel" hidden></div></div>
+  <button id="mix" aria-label="Shuffle" title="Shuffle (J)"><i data-i="mix"></i><span>Shuffle</span></button>
+ </div>
+ <div id="compass" class="glass">
+  <button id="minus" aria-label="Zoom out" title="Zoom out (−)"><i data-i="minus"></i></button>
+  <button id="resetMap" title="Fit all (0)" aria-label="Fit all"><i data-i="fit"></i></button>
+  <button id="plus" aria-label="Zoom in" title="Zoom in (+)"><i data-i="plus"></i></button>
+ </div>
+</nav>

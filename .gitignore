@@ -1,0 +1,16 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.work/
+out/
+study-*/
+*.part
+# The complete download adds selected media and the prebuilt viewer.
+index.html
+viewer/media/
+skills/code-to-video-cpp/assets/
+skills/code-to-video-cpp/references/footage/
+skills/code-to-video-cpp/references/render-library/assets/
+**/style-atlas.local
+**/style-atlas.sqlite
