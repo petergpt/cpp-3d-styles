@@ -1,62 +1,45 @@
 # C++ 3D Styles
 
-**630 short films with working C++**. Find a look you love, see how it works and use it in a scene of your own.
+Coding agents are surprisingly good at making 3D films with C++. They can model a scene, light it, animate it and render every frame. Because the scene is code, you can change the timing of one movement and keep everything else in the shot.
 
-[![The globe of animated styles opens into a rainy street. A tram passes and its lights ripple across the road.](docs/viewer.webp)](https://github.com/petergpt/cpp-3d-styles/releases/download/v1.0.0/demo.mp4)
+This library gives you and your agent **[630 styles to choose from](https://cpp-3d-styles.petergostev.chatgpt.site/)**. Each one comes with a six-second film, a short recipe for the look and the C++ that made it.
 
-[Download the complete library (about 1 GB)](https://github.com/petergpt/cpp-3d-styles/releases/download/v1.0.0/cpp-3d-styles.zip) · [Watch the 20-second demo](https://github.com/petergpt/cpp-3d-styles/releases/download/v1.0.0/demo.mp4) · [Open the private viewer](https://cpp-3d-styles.petergostev.chatgpt.site/)
+## Make a film with your agent
 
-## Try it
-
-Unzip the complete library and open **index.html**. Drag the globe, zoom in or search for a look. A heart saves a favourite in this browser.
-
-Try **503 · Wet streets at night**. Watch the tram turn. Its headlamp breaks into streaks in the puddles, then disappears where the road is dry. Click **Copy recipe**. It gives your agent the material, lighting, camera and motion behind the shot. Paste it alongside a new idea.
+Give your agent the link and a story. Try this prompt or swap in your own idea.
 
 ```text
-Move the scene to an empty ferry terminal before sunrise.
-Keep the way the light breaks across wet concrete. Let a ferry
-swing into view, then reveal one bicycle waiting at the gate.
+Use the Code to Video (C++) skill in this repository
+https://github.com/petergpt/cpp-3d-styles
+
+Make a 12-second film. The last ferry has just left. We see its
+lights receding in a puddle on the pier. A bicycle wheel rolls
+up and stops. Hold for a beat. The lights come back.
+
+Suggest a few styles and show me why you'd pick one. Once I choose,
+make the film and give me the MP4 and the editable C++.
 ```
 
-## Give the repository to an agent
+## What the agent does
 
-Copy this into a chat with an agent that can read the repository. You can also attach the [standalone skill (33 MB)](https://github.com/petergpt/cpp-3d-styles/releases/download/v1.0.0/code-to-video-cpp.zip).
+1. **Finds a look.** It suggests a few styles and explains how each would change the feel of the film.
+2. **Builds your scene.** Say you pick **#503 · Wet streets at night**. The agent studies the code behind the tram’s reflection in the clip below and adapts it to the ferry lights on the pier.
+3. **Tests the shot in motion.** It renders a short preview. Can you tell the ferry is coming back without ever seeing the boat?
+4. **Finishes the film.** It renders the frames, assembles the MP4, reviews the result and gives you the code so you can direct another take.
 
-```text
-Use the attached Code to Video (C++) skill or open
-https://github.com/petergpt/cpp-3d-styles and follow AGENTS.md.
-Find three looks for a paper theatre lit by a single lamp.
-Tell me how each would move. Recommend one and show me its
-recipe before we render anything.
-```
+Already have a look in mind? Pick a clip in the [viewer](https://cpp-3d-styles.petergostev.chatgpt.site/), click **Copy recipe** and paste it into your prompt instead of asking for suggestions.
 
-Already chose a look? Give your agent the copied recipe and the **C++ source** from the menu beside **Copy recipe**.
+[![The style viewer zooms in on a rainy street. A tram passes and its headlamp ripples across the road.](docs/viewer.webp)](https://github.com/petergpt/cpp-3d-styles/releases/download/v1.0.0/demo.mp4)
 
-The [skill](skills/code-to-video-cpp/SKILL.md) searches locally. It returns up to three matches and opens one recipe at a time. The standalone ZIP includes every C++ project and two example videos.
+[Browse the styles](https://cpp-3d-styles.petergostev.chatgpt.site/) · [Watch the 20-second demo](https://github.com/petergpt/cpp-3d-styles/releases/download/v1.0.0/demo.mp4)
 
 <details>
-<summary>Try the code yourself</summary>
+<summary>Private access, offline use and technical details</summary>
 
-Run these commands from the repository root. Search and extraction use Python 3 with no extra packages.
+Your agent needs access to this private repository and an environment where it can run C++. If it can’t open the link, attach the [standalone skill (33 MB)](https://github.com/petergpt/cpp-3d-styles/releases/download/v1.0.0/code-to-video-cpp.zip) and ask it to use the attachment. It includes all 630 recipes and C++ projects, with two sample films.
 
-```sh
-python3 styles.py find "rain soaked neon reflections"
-python3 styles.py show 503
-python3 styles.py code 503
-python3 styles.py extract 503 ./study-503
-```
+The hosted viewer has its own access list. To browse offline, [download the complete library (1.1 GB)](https://github.com/petergpt/cpp-3d-styles/releases/download/v1.0.0/cpp-3d-styles.zip), extract it and open **index.html**.
 
-To render the frame where the tram crosses the stripes, use Bash, a C++20 compiler (`clang++`) and FFmpeg with `ffprobe` and `libx264`.
-
-```sh
-cd study-503
-bash run.sh --preview 76
-```
-
-Open `src/126/scratch/c-076.png`. Run `bash run.sh` for all six seconds. The result is `clips/126c.mp4`.
-
-[Style commands](skills/code-to-video-cpp/references/atlas.md) · [Repository guide](docs/maintainers.md)
+[Agent instructions](AGENTS.md) · [Code to Video skill](skills/code-to-video-cpp/SKILL.md) · [Render a frame yourself](docs/maintainers.md#render-a-frame-yourself)
 
 </details>
-
-The source checkout includes every recipe, reference frame and C++ project. The complete download adds the offline viewer and film references. The hosted viewer has its own access list.

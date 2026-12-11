@@ -6,6 +6,28 @@
 - **Choose a look and work in C++** — The source checkout includes every recipe, still and build, with two sample films, 113 and 503. The command line needs Python 3.9 or later. No API key, model or media download is needed for lookup or extraction.
 - **Use the skill elsewhere** — Copy the entire [code-to-video-cpp directory](../skills/code-to-video-cpp) to your agent's skills directory. For Codex, that can be `~/.codex/skills/code-to-video-cpp`. Preserve any existing installation. Use the release copy for all the films, paired studies and teaching excerpts. The independent finished-film review step needs the reviewer and plugin described in [the skill](../skills/code-to-video-cpp/SKILL.md).
 
+## Render a frame yourself
+
+Run these commands from the repository root. Search and extraction use Python 3.9 or later with no extra packages.
+
+```sh
+python3 styles.py find "rain soaked neon reflections"
+python3 styles.py show 503
+python3 styles.py code 503
+python3 styles.py extract 503 ./study-503
+```
+
+To render the frame where the tram crosses the stripes, use Bash, a C++20 compiler (`clang++`) and FFmpeg with `ffprobe` and `libx264`.
+
+```sh
+cd study-503
+bash run.sh --preview 76
+```
+
+Open `src/126/scratch/c-076.png`. Run `bash run.sh` for all six seconds. The result is `clips/126c.mp4`.
+
+[More style commands](../skills/code-to-video-cpp/references/atlas.md)
+
 ## What an agent reads
 
 From the repository root, `python3 styles.py find "paper theatre lamp"` queries a 2 MiB SQLite index. Its default is three short suggestions. `show 426` reads one numbered JSON file. `code 426` gives the source locations. A copied recipe already contains the relevant direction. For an exact number, skip the search.
