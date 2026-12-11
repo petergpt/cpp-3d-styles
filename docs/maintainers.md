@@ -55,10 +55,10 @@ Run `python3 tools/build_viewer.py` before testing changes to the browser templa
 
 The original films were rendered at 1024 × 576 and 24 frames per second. The release includes compact H.264 viewing copies at the same dimensions. A recipe's `sha256` identifies the original print. Use the C++ project to make a fresh print. Compiler and encoder differences can change its bytes.
 
-## Maintain a private release
+## Maintain a release
 
-Git tracks the editable library. The larger media live in the private release. To work with them beside a checkout, copy `viewer/media`, the skill's `assets`, `references/footage` and `references/render-library/assets` from the same release. These paths are ignored by Git.
+Git tracks the editable library. The larger media live in the release. To work with them beside a checkout, copy `viewer/media`, the skill's `assets`, `references/footage` and `references/render-library/assets` from the same release. These paths are ignored by Git.
 
 The media use small JavaScript envelopes so a browser can open the globe directly from disk. The Python skill decodes one base64 payload without executing JavaScript. Each globe sheet follows catalogue order. Preserve IDs, numbers and order. A changed film also requires its replacement previews, diagnostic frame, downloadable build and regenerated motion sheets. The original media production pipeline and hosted account service are separate from this offline distribution.
 
-Use `python3 tools/package.py /path/to/new.zip` in a clean checkout with the matching media present. It includes tracked files and the named media only. Test an extraction before attaching the ZIP to a private release. Keep the hosted viewer's account data, deployment configuration and credentials out of the repository.
+Use `python3 tools/package.py /path/to/new.zip` in a clean checkout with the matching media present. It includes tracked files and the named media only. Test an extraction before attaching the ZIP to a release. Keep the hosted viewer's account data, deployment configuration and credentials out of the repository.

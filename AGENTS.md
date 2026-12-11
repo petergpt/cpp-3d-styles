@@ -1,9 +1,11 @@
 # C++ 3D Styles
 
-Use `python3 styles.py` from this folder. Python's standard library is enough for lookup and extraction.
+For a film, start with the [Code to Video (C++) skill](skills/code-to-video-cpp/SKILL.md). For a lookup, run the commands below from the repository root. Python 3.9 or later is enough.
 
-- A pasted recipe already gives the look. For a number, exact name or viewer link use `show 503` with that key. For a description search by technique first with `find "rain soaked neon reflections"`, then `show` one result. Stop when answered.
-- For source use `code 503`, then `extract 503 ./study-503` into a new directory. The printed locations are relative to the extraction. Read just the indicated functions if editing. Preserve the originals.
-- For film production, follow [Code to Video (C++)](skills/code-to-video-cpp/SKILL.md). For repository maintenance see [the project guide](docs/maintainers.md).
+1. **Choose a look.** Use a pasted recipe directly. For a style number, name or viewer link, run `python3 styles.py show 503` with that key. Otherwise use `python3 styles.py find "rain soaked neon reflections"` with a few visual clues. Return up to three options and explain your choice. If the user wants to choose, wait for their pick.
+2. **Open only the chosen example.** Substitute its number for 503. Run `python3 styles.py code 503` to locate the relevant functions and `python3 styles.py extract 503 ./study-503` to get an editable copy. Follow its README. Preserve the original.
+3. **Make the film.** Adapt the technique to the user's story. Test the hardest moment in motion, then render and review the finished film using the skill. Deliver the MP4 and editable source. Flag any review you could not complete.
 
-Avoid listing the library, dumping the index or loading the viewer into context. If you have file access only, read `skills/code-to-video-cpp/library/recipes/503.json` with the requested number.
+Stop at the requested step. Keep the catalogue, viewer and unrelated media out of context. With file access alone, read `skills/code-to-video-cpp/library/recipes/503.json` for the chosen number.
+
+[Repository maintenance](docs/maintainers.md)
