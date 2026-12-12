@@ -1,15 +1,25 @@
 # Warhammer Storm
 
-A travelling light skims the armoured rim of a tide gate. Rain crosses
-the cold reflection. A warm flash catches the brass teeth and the steel
-under chipped cobalt paint.
+A travelling light skims the armoured rim of a tide gate. In the rain,
+the edges of the brass catch the light first. As the cloud passes, the
+scratches in the cobalt paint fall into shadow with the rest of the plate.
 
-This independent six-second study uses original industrial geometry.
-Everything in the frame comes from [one C++20 file](main.cpp). The CPU
-renderer needs no models, textures, graphics driver or external libraries.
-It writes one binary PPM at 1024 × 576 per invocation.
+## Choose a renderer
 
-## Render a frame
+- **[Film materials on the GPU](material/README.md)** uses the C++ geometry
+  helpers, wear generator and GLSL passes from *ASTRA...ASTARTES*.
+  The [Python renderer](material/render.py) draws a rotating industrial
+  gate. Replace one C++ function to see the finish on your own model.
+- **[Single-file CPU study](main.cpp)** approximates the look in a separate
+  implementation. It runs with a C++20 compiler and no graphics libraries.
+  Use the steps below to try it.
+
+Both examples cover six seconds at 24 fps. They use different geometry
+and lighting cues, so the frame numbers below apply to the CPU study.
+
+## Render a CPU frame
+
+The CPU renderer writes one binary PPM at 1024 × 576 per invocation.
 
 From this directory on Linux or macOS, use a C++20 compiler.
 
