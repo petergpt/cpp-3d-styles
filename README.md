@@ -48,3 +48,9 @@ Already have a look in mind? Pick a clip in the [viewer](https://cpp-3d-styles.p
 - **[Style library](https://cpp-3d-styles.petergostev.chatgpt.site/)** lets you watch all 630 films and copy their recipes. [Download the offline library (1.1 GB)](https://github.com/petergpt/cpp-3d-styles/releases/download/v1.0.0/cpp-3d-styles.zip) to keep the films, skill and source code together.
 
 [Agent instructions](AGENTS.md) · [Render a frame yourself](docs/maintainers.md#render-a-frame-yourself)
+
+## Licence
+
+The repository uses [MIT No Attribution (MIT-0)](LICENSE) by default. You can use, modify, share and sell the viewer, skill, style recipes, C++ examples, previews and documentation without giving credit or including a licence notice.
+
+The [Parkour](films/parkour/LICENSE) and [Twelve Steps from the Sea](films/twelve-steps-from-the-sea/LICENSE) directories keep their own MIT licences. Third-party materials remain subject to their own terms.
