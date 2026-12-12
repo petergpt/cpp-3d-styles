@@ -26,6 +26,8 @@ bash run.sh --preview 76
 
 Open `src/126/scratch/c-076.png`. Run `bash run.sh` for all six seconds. The result is `clips/126c.mp4`.
 
+For a standalone C++20 example, [Wet enamel and brass](../examples/wet-enamel/) shows how scratches and water droplets stay attached to a moving shutter.
+
 [More style commands](../skills/code-to-video-cpp/references/atlas.md)
 
 ## What an agent reads
