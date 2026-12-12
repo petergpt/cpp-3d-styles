@@ -2,6 +2,8 @@
 
 For the Hong Kong short [Twelve Steps from the Sea](films/twelve-steps-from-the-sea/README.md), start in that directory. Run `python3 tools/preview.py --list` and open only the shot you need.
 
+For [Parkour](films/parkour/README.md), start in that directory. Run `python3 tools/print.py --list` for shot ranges. The C++ picture and breakdown build offline. The optional stacked comparison requires a matching local reference supplied by the user. Keep source footage, sound and output files out of Git.
+
 For a new film, start with the [Code to Video (C++) skill](skills/code-to-video-cpp/SKILL.md). For a style lookup, run the commands below from the repository root. Python 3.9 or later is enough.
 
 1. **Choose a look.** Use a pasted recipe directly. For a style number, name or viewer link, run `python3 styles.py show 503` with that key. Otherwise use `python3 styles.py find "rain soaked neon reflections"` with a few visual clues. Return up to three options and explain your choice. If the user wants to choose, wait for their pick.

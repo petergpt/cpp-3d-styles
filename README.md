@@ -12,6 +12,10 @@ Each style comes with a six-second film, a short recipe for the look and the C++
 
 At ninety, Mei returns to Hong Kong with a map she drew at seven. The sea has moved. Explore the source for all 20 shots, the camera moves and the score. You can render the night market with sound on a Mac or Linux machine.
 
+**[Inside the WWDC24 parkour reconstruction](films/parkour/)**
+
+See how five shots change from full colour to clay and architectural linework while the camera keeps moving. Build the C++ and inspect the same moment in both versions. The optional 4K comparison uses a local copy of the original clip.
+
 ## Make a film with your agent
 
 Give your agent the link and a story. Try this prompt or swap in your own idea.
