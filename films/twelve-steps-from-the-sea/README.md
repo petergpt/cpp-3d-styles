@@ -50,4 +50,8 @@ python3 -u tools/print.py --width 512 --crf 15 --tag review --join Preview
 
 Open `screening/Preview.mp4`. The [production notes](PRODUCTION.md) cover the two eras, all the camera setups, the 3840 × 1920 master, the 2160 × 1080 screening copy and verification.
 
-The [MIT licence](LICENSE) applies to the source in this directory only. The finished films, third-party tools and system fonts are not included.
+## Licence
+
+The [MIT licence](LICENSE) covers the complete original film, its score and sound effects, and the source and documentation in this directory. For this grant, “Software” includes the rendered picture and original soundtrack.
+
+The checkout contains the source. You can render the film locally with the commands above. Third-party tools and system fonts retain their own terms.

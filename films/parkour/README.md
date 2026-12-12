@@ -73,4 +73,6 @@ python3 reveal/compare.py work/breakdown.mp4 work/comparison.mp4 --reference /pa
 
 ## Licence and reference
 
-The [MIT licence](LICENSE) covers the source and documentation in this directory. This independent study is unaffiliated with Apple. The repository includes no keynote footage, soundtrack, finished video or system fonts for this project. No rights to third-party footage, music, trademarks or a person’s likeness are granted by the software licence.
+The [MIT licence](LICENSE) covers the original C++ render, the material breakdown, the comparison tools and all source and documentation in this directory. For this grant, “Software” includes the original rendered pictures.
+
+Apple’s keynote footage and audio remain excluded, even in a stacked comparison. This independent study is unaffiliated with Apple. The licence grants no rights to third-party material, trademarks or a person’s likeness. The checkout contains no finished videos, reference footage, audio recordings or system fonts.

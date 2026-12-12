@@ -51,6 +51,6 @@ Already have a look in mind? Pick a clip in the [viewer](https://cpp-3d-styles.p
 
 ## Licence
 
-The repository uses [MIT No Attribution (MIT-0)](LICENSE) by default. You can use, modify, share and sell the viewer, skill, style recipes, C++ examples, previews and documentation without giving credit or including a licence notice.
+[MIT No Attribution (MIT-0)](LICENSE) is the repository default. You can use, modify, share and sell the viewer, skill, style recipes, C++ style examples and documentation without giving credit or including a licence notice.
 
-The [Parkour](films/parkour/LICENSE) and [Twelve Steps from the Sea](films/twelve-steps-from-the-sea/LICENSE) directories keep their own MIT licences. Third-party materials remain subject to their own terms.
+[MIT](films/LICENSE) covers the [original films and soundtracks](films/), including the 630 style films, 16 alternate takes and the source under `films/`. Third-party footage and audio are excluded.
