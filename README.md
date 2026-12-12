@@ -8,6 +8,10 @@ Each style comes with a six-second film, a short recipe for the look and the C++
 
 [![The style viewer zooms in on a rainy street. A tram passes and its headlamp ripples across the road.](docs/viewer.webp)](https://github.com/petergpt/cpp-3d-styles/releases/download/v1.0.0/demo.mp4)
 
+**[Inside a complete film · Twelve Steps from the Sea](films/twelve-steps-from-the-sea/)**
+
+At ninety, Mei returns to Hong Kong with a map she drew at seven. The sea has moved. Explore the source for all 20 shots, the camera moves and the score. You can render the night market with sound on a Mac or Linux machine.
+
 ## Make a film with your agent
 
 Give your agent the link and a story. Try this prompt or swap in your own idea.

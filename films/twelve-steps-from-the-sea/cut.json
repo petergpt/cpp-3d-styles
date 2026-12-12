@@ -1,0 +1,157 @@
+{
+  "title": "Twelve Steps from the Sea",
+  "fps": 24,
+  "width": 2160,
+  "height": 1080,
+  "scenes": [
+    {
+      "id": "01",
+      "unit": "skyline",
+      "shot": "harbour",
+      "frames": 150,
+      "note": "Dusk over Victoria Harbour. The ferry carries one small light."
+    },
+    {
+      "id": "02",
+      "unit": "street",
+      "shot": "passage",
+      "frames": 174,
+      "note": "An umbrella in counterflow."
+    },
+    {
+      "id": "03",
+      "unit": "keepsakes",
+      "shot": "map",
+      "frames": 144,
+      "note": "Her seven-year-old self gives directions."
+    },
+    {
+      "id": "04",
+      "unit": "tram",
+      "shot": "seat",
+      "finish": "passenger",
+      "frames": 108,
+      "note": "Mei looks up."
+    },
+    {
+      "id": "05",
+      "unit": "tram",
+      "shot": "ride",
+      "frames": 270,
+      "note": "Through the glass, the old city returns."
+    },
+    {
+      "id": "06",
+      "unit": "shop",
+      "shot": "crossing",
+      "total": 312,
+      "frames": 138,
+      "note": "The shutters at Wing Kee."
+    },
+    {
+      "id": "07",
+      "unit": "shop",
+      "shot": "father",
+      "frames": 78,
+      "note": "What a second used to sound like."
+    },
+    {
+      "id": "08",
+      "unit": "reaction",
+      "shot": "crossing",
+      "total": 312,
+      "start": 138,
+      "frames": 174,
+      "note": "The light turns green. Mei stays still."
+    },
+    {
+      "id": "09",
+      "unit": "market",
+      "shot": "market",
+      "frames": 60,
+      "note": "Her umbrella passes a line of red market lamps.",
+      "total": 138
+    },
+    {
+      "id": "10",
+      "unit": "skyline",
+      "shot": "roofs",
+      "frames": 96,
+      "note": "Look for the water between all these windows.",
+      "total": 114,
+      "start": 18
+    },
+    {
+      "id": "10b",
+      "unit": "skyline",
+      "shot": "sliver",
+      "frames": 84,
+      "note": "A ferry slips through the last gap in the buildings.",
+      "total": 90,
+      "start": 0
+    },
+    {
+      "id": "11",
+      "unit": "keepsakes",
+      "shot": "clue",
+      "frames": 84,
+      "note": "Read the first line again."
+    },
+    {
+      "id": "12",
+      "unit": "street",
+      "shot": "shoreline",
+      "frames": 180,
+      "note": "The sea has receded from her map."
+    },
+    {
+      "id": "12b",
+      "unit": "pace",
+      "shot": "paces",
+      "frames": 114,
+      "note": "The first five steps. She shortens the first to match the stride of a child."
+    },
+    {
+      "id": "13",
+      "unit": "approach",
+      "shot": "find",
+      "frames": 174,
+      "note": "Seven short paces. She lifts the umbrella and reaches for the old roots."
+    },
+    {
+      "id": "14",
+      "unit": "tree",
+      "shot": "hollow",
+      "frames": 120,
+      "note": "Under the leaves, a familiar boat."
+    },
+    {
+      "id": "15",
+      "unit": "touch",
+      "shot": "tin",
+      "frames": 126,
+      "note": "Her thumb slips, then finds the edge of the lid."
+    },
+    {
+      "id": "16",
+      "unit": "tree",
+      "shot": "shells",
+      "frames": 180,
+      "note": "Mei cups the open tin as sunlight falls on the two shells."
+    },
+    {
+      "id": "17",
+      "unit": "tree",
+      "shot": "return",
+      "frames": 360,
+      "note": "She lifts her gaze. In the same place, a younger tree, her father and the sea."
+    },
+    {
+      "id": "18",
+      "unit": "finish",
+      "shot": "title",
+      "frames": 132,
+      "note": "Twelve Steps from the Sea."
+    }
+  ]
+}

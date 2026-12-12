@@ -1,6 +1,8 @@
 # C++ 3D Styles
 
-For a film, start with the [Code to Video (C++) skill](skills/code-to-video-cpp/SKILL.md). For a lookup, run the commands below from the repository root. Python 3.9 or later is enough.
+For the Hong Kong short [Twelve Steps from the Sea](films/twelve-steps-from-the-sea/README.md), start in that directory. Run `python3 tools/preview.py --list` and open only the shot you need.
+
+For a new film, start with the [Code to Video (C++) skill](skills/code-to-video-cpp/SKILL.md). For a style lookup, run the commands below from the repository root. Python 3.9 or later is enough.
 
 1. **Choose a look.** Use a pasted recipe directly. For a style number, name or viewer link, run `python3 styles.py show 503` with that key. Otherwise use `python3 styles.py find "rain soaked neon reflections"` with a few visual clues. Return up to three options and explain your choice. If the user wants to choose, wait for their pick.
 2. **Open only the chosen example.** Substitute its number for 503. Run `python3 styles.py code 503` to locate the relevant functions and `python3 styles.py extract 503 ./study-503` to get an editable copy. Follow its README. Preserve the original.

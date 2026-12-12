@@ -1,0 +1,11 @@
+/work/
+/screening/
+*/render
+*/render.new
+*/render.[0-9]*
+*/.render-*
+*/.build.*
+/shells/light*.bin
+/shells/trace.[0-9]*
+/score/check
+/score/*.m4a

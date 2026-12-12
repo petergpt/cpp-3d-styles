@@ -1,0 +1,3 @@
+# The shot renderers include these files as C++ headers.
+*.hx linguist-language=C++
+*.h linguist-language=C++
