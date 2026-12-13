@@ -239,5 +239,22 @@ class StudyPrinter(unittest.TestCase):
             self.assertIn("separately from the movie options", r.stderr)
 
 
+def render_region(text):
+    start = text.index("    tmpfile=tmp/'shot.mp4'\n")
+    return text[start:text.index("    s=json.loads(sp.check_output(['ffprobe'", start)]
+
+
+class StudyPrinterCopies(unittest.TestCase):
+    def test_printers_share_parallel_render(self):
+        shared = (SKILL / "library/print_study.py").read_text(encoding="utf-8")
+        copies = sorted((SKILL / "library/source").glob("*/tools/print_study.py"))
+        self.assertEqual(len(copies), 130)
+        for f in copies:
+            text = f.read_text(encoding="utf-8")
+            self.assertEqual(render_region(text), render_region(shared), f)
+            self.assertIn("p.add_argument('--jobs'", text, f)
+            self.assertIn("from concurrent.futures import ThreadPoolExecutor", text, f)
+
+
 if __name__ == "__main__":
     unittest.main()

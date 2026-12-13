@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Rebuild a Style atlas example or encode one adapted C++ shot. Paths are relative to the extracted project."""
-import argparse, hashlib, json, os, re, subprocess as sp, tempfile, sys
+import argparse, hashlib, json, os, re, shutil, subprocess as sp, tempfile, sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path as P
 
 # PORTABLE_STUDY_V2
@@ -16,6 +17,7 @@ p.add_argument('--frames',type=int,default=144,help='Frames to draw at 24 fps. U
 p.add_argument('--output',type=P,help='New MP4 for an adapted scene, relative to the project or absolute')
 p.add_argument('--title',help='Title for the new MP4. Defaults to the output stem.')
 p.add_argument('--solo',type=P,help='Compile one new C++20 file with its own main(width, height, first, count) command line')
+p.add_argument('--jobs',type=int,default=1,help='Scene processes to run at once. The film is the same for any number.')
 a=p.parse_args()
 if not re.fullmatch(r'\d{2,3}[a-d]',a.id):p.error('Use a study code such as 67a.')
 u=a.id[:-1]
@@ -25,13 +27,14 @@ scratch=folder/'scratch'
 if not (folder/'build.sh').is_file():p.error('Missing source folder for '+a.id)
 scratch.mkdir(exist_ok=True)
 if a.preview is not None:
-    if a.output or a.start or a.frames!=144 or a.title:p.error('Use --preview with absolute frame numbers, separately from the movie options.')
+    if a.output or a.start or a.frames!=144 or a.title or a.jobs!=1:p.error('Use --preview with absolute frame numbers, separately from the movie options.')
     if not re.fullmatch(r'\d+(,\d+)*',a.preview):p.error('Use --preview 0,72,143')
     proofs=list(map(int,a.preview.split(',')))
     if not a.solo and max(proofs)>=144:p.error('Study frames run from 0 to 143. Use --solo for a longer scene.')
 if (a.start or a.frames!=144 or a.title or (a.solo and not a.preview)) and not a.output:
     p.error('Choose a new MP4 with --output for an adapted shot.')
 if a.frames<1 or a.start<0 or a.start+a.frames>2147483647:p.error('Use a nonnegative start and positive frame count in range.')
+if a.jobs<1:p.error('Use a positive number of jobs.')
 if not a.solo and a.start+a.frames>144:p.error('The studies span frames 0…143. Use --solo for an extended timeline.')
 W,H=a.width,a.width*9//16
 if W<64 or W%32:p.error('Choose a width divisible by 32 and at least 64 pixels.')
@@ -73,12 +76,34 @@ with tempfile.TemporaryDirectory(dir=out.parent,prefix='.render-') as temp:
             print(dest.relative_to(root))
         sys.exit(0)
     tmpfile=tmp/'shot.mp4'
-    with sp.Popen(command(a.start,a.frames),stdout=sp.PIPE,env=env,cwd=folder) as renderer:
+    encode=base+['-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-threads','1','-tune','film','-preset','fast','-crf',str(a.crf),'-g','24','-colorspace','bt709','-color_trc','bt709','-color_primaries','bt709','-movflags','+faststart','-metadata','title='+title,str(tmpfile)]
+    if a.jobs==1:
+        with sp.Popen(command(a.start,a.frames),stdout=sp.PIPE,env=env,cwd=folder) as renderer:
+            try:
+                result=sp.run(encode,stdin=renderer.stdout)
+            finally:renderer.stdout.close()
+            rc=renderer.wait()
+            if rc or result.returncode:sys.exit(f'Render failed. C++ {rc}, FFmpeg {result.returncode}.')
+    else:
+        # Blocks of up to 24 frames render at once. The encoder reads them in frame order, so the film is unchanged.
+        size=max(1,min(24,-(-a.frames//(2*a.jobs))))
+        blocks=[(s,min(size,a.start+a.frames-s)) for s in range(a.start,a.start+a.frames,size)]
+        def draw(block):
+            s,n=block;path=tmp/f'{s:010}.rgb'
+            with path.open('wb') as f:rc=sp.run(command(s,n),stdout=f,env=env,cwd=folder).returncode
+            if rc or path.stat().st_size!=n*W*H*3:raise RuntimeError(f'{s}–{s+n-1}')
+            return path
+        encoder=sp.Popen(encode,stdin=sp.PIPE)
+        pool=ThreadPoolExecutor(a.jobs)
         try:
-            result=sp.run(base+['-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-threads','1','-tune','film','-preset','fast','-crf',str(a.crf),'-g','24','-colorspace','bt709','-color_trc','bt709','-color_primaries','bt709','-movflags','+faststart','-metadata','title='+title,str(tmpfile)],stdin=renderer.stdout)
-        finally:renderer.stdout.close()
-        rc=renderer.wait()
-        if rc or result.returncode:sys.exit(f'Render failed. C++ {rc}, FFmpeg {result.returncode}.')
+            for path in pool.map(draw,blocks):
+                with path.open('rb') as f:shutil.copyfileobj(f,encoder.stdin)
+                path.unlink()
+        except RuntimeError as e:
+            pool.shutdown(cancel_futures=True);encoder.kill();encoder.wait()
+            sys.exit(f'Render failed at frames {e}.')
+        pool.shutdown();encoder.stdin.close()
+        if encoder.wait():sys.exit(f'Render failed. FFmpeg {encoder.returncode}.')
     s=json.loads(sp.check_output(['ffprobe','-v','error','-show_streams','-of','json',str(tmpfile)]))['streams']
     if len(s)!=1 or (s[0].get('nb_frames'),s[0]['r_frame_rate'],s[0]['width'],s[0]['height'],s[0]['pix_fmt'],s[0].get('color_space'))!=(str(a.frames),'24/1',W,H,'yuv420p','bt709'):
         sys.exit('The encoded file has the wrong timing or format. Check the number of frames the C++ program writes.')
