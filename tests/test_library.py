@@ -237,12 +237,13 @@ class StudyPrinter(unittest.TestCase):
             self.assertEqual(frame_count(Path(tmp, "few.mp4")), 3)
 
     def test_parallel_print_reports_failed_block(self):
-        for fault in ({"fail_from": 5}, {"short_from": 5}):
+        # The message tells a failing scene (exit code) from short output such as a full disk (bytes written).
+        for fault, cause in (({"fail_from": 5}, "C++ 1, 13824 of 20736 bytes"), ({"short_from": 5}, "C++ 0, 17280 of 20736 bytes")):
             with self.subTest(**fault), tempfile.TemporaryDirectory() as tmp:
                 fake_study(tmp, **fault)
                 r = print_study(tmp, "--frames", "10", "--output", "bad.mp4", "--jobs", "2")
                 self.assertNotEqual(r.returncode, 0)
-                self.assertIn("Render failed at frames", r.stderr)
+                self.assertIn(f"Render failed at frames 3–5 ({cause}).", r.stderr)
                 self.assertFalse(Path(tmp, "bad.mp4").exists())
 
     def test_parallel_print_bounds_waiting_blocks(self):
@@ -294,7 +295,10 @@ class StudyPrinter(unittest.TestCase):
                     [sys.executable, "-B", Path(tmp, "tools/render.py"), "99a", "--width", "64",
                      "--frames", "48", "--output", "stop.mp4", "--jobs", "2"],
                     cwd=tmp, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-                time.sleep(3)
+                deadline = time.monotonic() + 30
+                while not scenes_running(tmp) and time.monotonic() < deadline:  # signal only once blocks are rendering
+                    time.sleep(0.1)
+                self.assertTrue(scenes_running(tmp))
                 p.send_signal(sig)
                 p.wait(timeout=15)
                 time.sleep(0.5)

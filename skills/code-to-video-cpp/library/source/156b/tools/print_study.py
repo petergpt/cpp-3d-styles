@@ -85,7 +85,7 @@ with tempfile.TemporaryDirectory(dir=out.parent,prefix='.render-') as temp:
             rc=renderer.wait()
             if rc or result.returncode:sys.exit(f'Render failed. C++ {rc}, FFmpeg {result.returncode}.')
     else:
-        # Blocks render at once, with at most 2 × jobs blocks (and about 1 GiB) on disk. The encoder reads them in frame order, so the film is unchanged.
+        # Blocks render at once. At most 2 × jobs blocks wait on disk, about 1 GiB in all, or 2 × jobs frames when frames are larger. The encoder reads them in frame order, so the film is unchanged.
         size=max(1,min(24,-(-a.frames//(2*a.jobs)),(1<<30)//(2*a.jobs*W*H*3)))
         blocks=[(s,min(size,a.start+a.frames-s)) for s in range(a.start,a.start+a.frames,size)]
         lock=threading.Lock();running=set();stopping=[]
@@ -97,7 +97,8 @@ with tempfile.TemporaryDirectory(dir=out.parent,prefix='.render-') as temp:
                     proc=sp.Popen(command(s,n),stdout=f,env=env,cwd=folder);running.add(proc)
                 rc=proc.wait()
                 with lock:running.discard(proc)
-            if rc or path.stat().st_size!=n*W*H*3:raise RuntimeError(f'{s}–{s+n-1}')
+            got=path.stat().st_size
+            if rc or got!=n*W*H*3:raise RuntimeError(f'{s}–{s+n-1} (C++ {rc}, {got} of {n*W*H*3} bytes)')
             return path
         def feed(path):
             with path.open('rb') as f:shutil.copyfileobj(f,encoder.stdin)
