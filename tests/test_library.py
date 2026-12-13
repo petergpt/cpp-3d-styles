@@ -4,6 +4,8 @@ import contextlib
 import json
 from pathlib import Path
 import re
+import hashlib
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -162,6 +164,79 @@ class StyleLibrary(unittest.TestCase):
                     continue
                 rel = url.split("#", 1)[0].replace("%20", " ")
                 self.assertTrue((path.parent / rel).exists(), f"{path.name} -> {url}")
+
+
+FAKE_RENDER = """#!/usr/bin/env python3
+import sys
+w, h, first, count = map(int, sys.argv[2:6])
+for f in range(first, first + count):
+    if f >= FAIL:
+        sys.exit(1)
+    frame = bytes((f * 37 + i) % 256 for i in range(w * h * 3))
+    sys.stdout.buffer.write(frame[: len(frame) // 2] if f >= SHORT else frame)
+"""
+
+
+def fake_study(tmp, fail_from=None, short_from=None):
+    tmp = Path(tmp)
+    (tmp / "tools").mkdir()
+    shutil.copy(SKILL / "library/print_study.py", tmp / "tools/render.py")
+    unit = tmp / "src/99"
+    unit.mkdir(parents=True)
+    body = FAKE_RENDER.replace("FAIL", str(fail_from or 10**9)).replace("SHORT", str(short_from or 10**9))
+    (unit / "render.src").write_text(body)
+    (unit / "build.sh").write_text("cp render.src render\nchmod +x render\n")
+    return tmp
+
+
+def print_study(tmp, *args):
+    return subprocess.run(
+        [sys.executable, "-B", Path(tmp, "tools/render.py"), "99a", "--width", "64", *args],
+        cwd=tmp, capture_output=True, text=True,
+    )
+
+
+def frame_count(path):
+    out = subprocess.check_output(
+        ["ffprobe", "-v", "error", "-count_frames", "-select_streams", "v:0",
+         "-show_entries", "stream=nb_read_frames", "-of", "csv=p=0", str(path)], text=True)
+    return int(out)
+
+
+@unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "needs FFmpeg")
+class StudyPrinter(unittest.TestCase):
+    def test_parallel_print_matches_single(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_study(tmp)
+            for jobs, name in [("1", "one.mp4"), ("3", "three.mp4")]:
+                r = print_study(tmp, "--frames", "10", "--output", name, "--title", "same", "--jobs", jobs)
+                self.assertEqual(r.returncode, 0, r.stderr)
+            digest = [hashlib.sha256(Path(tmp, n).read_bytes()).hexdigest() for n in ("one.mp4", "three.mp4")]
+            self.assertEqual(digest[0], digest[1])
+            self.assertEqual(frame_count(Path(tmp, "three.mp4")), 10)
+
+    def test_parallel_print_more_jobs_than_frames(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_study(tmp)
+            r = print_study(tmp, "--frames", "3", "--output", "few.mp4", "--jobs", "8")
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertEqual(frame_count(Path(tmp, "few.mp4")), 3)
+
+    def test_parallel_print_reports_failed_block(self):
+        for fault in ({"fail_from": 5}, {"short_from": 5}):
+            with self.subTest(**fault), tempfile.TemporaryDirectory() as tmp:
+                fake_study(tmp, **fault)
+                r = print_study(tmp, "--frames", "10", "--output", "bad.mp4", "--jobs", "2")
+                self.assertNotEqual(r.returncode, 0)
+                self.assertIn("Render failed at frames", r.stderr)
+                self.assertFalse(Path(tmp, "bad.mp4").exists())
+
+    def test_jobs_rejected_with_preview(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_study(tmp)
+            r = print_study(tmp, "--preview", "0", "--jobs", "2")
+            self.assertEqual(r.returncode, 2)
+            self.assertIn("separately from the movie options", r.stderr)
 
 
 if __name__ == "__main__":
