@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Rebuild a Style atlas example or encode one adapted C++ shot. Paths are relative to the extracted project."""
-import argparse, hashlib, json, os, re, shutil, subprocess as sp, tempfile, sys
+import argparse, contextlib, hashlib, json, os, re, shutil, signal, subprocess as sp, tempfile, threading, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path as P
 
@@ -85,17 +85,24 @@ with tempfile.TemporaryDirectory(dir=out.parent,prefix='.render-') as temp:
             rc=renderer.wait()
             if rc or result.returncode:sys.exit(f'Render failed. C++ {rc}, FFmpeg {result.returncode}.')
     else:
-        # Blocks of up to 24 frames render at once. The encoder reads them in frame order, so the film is unchanged.
-        size=max(1,min(24,-(-a.frames//(2*a.jobs))))
+        # Blocks render at once, with at most 2 × jobs blocks (and about 1 GiB) on disk. The encoder reads them in frame order, so the film is unchanged.
+        size=max(1,min(24,-(-a.frames//(2*a.jobs)),(1<<30)//(2*a.jobs*W*H*3)))
         blocks=[(s,min(size,a.start+a.frames-s)) for s in range(a.start,a.start+a.frames,size)]
+        lock=threading.Lock();running=set();stopping=[]
         def draw(block):
             s,n=block;path=tmp/f'{s:010}.rgb'
-            with path.open('wb') as f:rc=sp.run(command(s,n),stdout=f,env=env,cwd=folder).returncode
+            with path.open('wb') as f:
+                with lock:
+                    if stopping:raise RuntimeError('stopped')
+                    proc=sp.Popen(command(s,n),stdout=f,env=env,cwd=folder);running.add(proc)
+                rc=proc.wait()
+                with lock:running.discard(proc)
             if rc or path.stat().st_size!=n*W*H*3:raise RuntimeError(f'{s}–{s+n-1}')
             return path
         def feed(path):
             with path.open('rb') as f:shutil.copyfileobj(f,encoder.stdin)
             path.unlink()
+        signal.signal(signal.SIGTERM,lambda *_:sys.exit(143))  # stop the scene processes too, as for Ctrl-C
         encoder=sp.Popen(encode,stdin=sp.PIPE)
         pool=ThreadPoolExecutor(a.jobs)
         try:
@@ -104,10 +111,18 @@ with tempfile.TemporaryDirectory(dir=out.parent,prefix='.render-') as temp:
                 ahead.append(pool.submit(draw,block))
                 if len(ahead)>=2*a.jobs:feed(ahead.pop(0).result())
             for job in ahead:feed(job.result())
-        except RuntimeError as e:
-            pool.shutdown(cancel_futures=True);encoder.kill();encoder.wait()
-            sys.exit(f'Render failed at frames {e}.')
-        pool.shutdown();encoder.stdin.close()
+            encoder.stdin.close()
+        except BaseException as e:
+            with lock:
+                stopping.append(1)
+                for proc in running:proc.kill()
+            pool.shutdown(cancel_futures=True);encoder.kill()
+            with contextlib.suppress(OSError):encoder.stdin.close()
+            encoder.wait()
+            if isinstance(e,BrokenPipeError):sys.exit(f'Render failed. FFmpeg {encoder.returncode}.')
+            if type(e) is RuntimeError:sys.exit(f'Render failed at frames {e}.')
+            raise
+        pool.shutdown()
         if encoder.wait():sys.exit(f'Render failed. FFmpeg {encoder.returncode}.')
     s=json.loads(sp.check_output(['ffprobe','-v','error','-show_streams','-of','json',str(tmpfile)]))['streams']
     if len(s)!=1 or (s[0].get('nb_frames'),s[0]['r_frame_rate'],s[0]['width'],s[0]['height'],s[0]['pix_fmt'],s[0].get('color_space'))!=(str(a.frames),'24/1',W,H,'yuv420p','bt709'):
