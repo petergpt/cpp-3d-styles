@@ -2,7 +2,6 @@
 """Rebuild a Style atlas example or encode one adapted C++ shot. Paths are relative to the extracted project."""
 import argparse, hashlib, json, os, re, shutil, subprocess as sp, tempfile, sys
 from concurrent.futures import ThreadPoolExecutor
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path as P
 
 # PORTABLE_STUDY_V2
@@ -18,7 +17,6 @@ p.add_argument('--frames',type=int,default=144,help='Frames to draw at 24 fps. U
 p.add_argument('--output',type=P,help='New MP4 for an adapted scene, relative to the project or absolute')
 p.add_argument('--title',help='Title for the new MP4. Defaults to the output stem.')
 p.add_argument('--solo',type=P,help='Compile one new C++20 file with its own main(width, height, first, count) command line')
-p.add_argument('--jobs',type=int,default=1,help='Scene processes to run at once. The film is the same for any number.')
 p.add_argument('--jobs',type=int,default=1,help='Scene processes to run at once. The film is the same for any number.')
 a=p.parse_args()
 if not re.fullmatch(r'\d{2,3}[a-d]',a.id):p.error('Use a study code such as 67a.')
@@ -36,7 +34,6 @@ if a.preview is not None:
 if (a.start or a.frames!=144 or a.title or (a.solo and not a.preview)) and not a.output:
     p.error('Choose a new MP4 with --output for an adapted shot.')
 if a.frames<1 or a.start<0 or a.start+a.frames>2147483647:p.error('Use a nonnegative start and positive frame count in range.')
-if a.jobs<1:p.error('Use a positive number of jobs.')
 if a.jobs<1:p.error('Use a positive number of jobs.')
 if not a.solo and a.start+a.frames>144:p.error('The studies span frames 0…143. Use --solo for an extended timeline.')
 W,H=a.width,a.width*9//16

@@ -269,6 +269,12 @@ class StudyPrinterCopies(unittest.TestCase):
             self.assertIn("p.add_argument('--jobs'", text, f)
             self.assertIn("from concurrent.futures import ThreadPoolExecutor", text, f)
 
+    def test_printer_copies_start(self):
+        # Each per-study printer must build its argument parser, not only share the render block.
+        for f in sorted((SKILL / "library/source").glob("*/tools/print_study.py")):
+            r = subprocess.run([sys.executable, "-B", f, "--help"], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, f"{f}: {r.stderr[-200:]}")
+
 
 if __name__ == "__main__":
     unittest.main()
