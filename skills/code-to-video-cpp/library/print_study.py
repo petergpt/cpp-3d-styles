@@ -93,12 +93,17 @@ with tempfile.TemporaryDirectory(dir=out.parent,prefix='.render-') as temp:
             with path.open('wb') as f:rc=sp.run(command(s,n),stdout=f,env=env,cwd=folder).returncode
             if rc or path.stat().st_size!=n*W*H*3:raise RuntimeError(f'{s}–{s+n-1}')
             return path
+        def feed(path):
+            with path.open('rb') as f:shutil.copyfileobj(f,encoder.stdin)
+            path.unlink()
         encoder=sp.Popen(encode,stdin=sp.PIPE)
         pool=ThreadPoolExecutor(a.jobs)
         try:
-            for path in pool.map(draw,blocks):
-                with path.open('rb') as f:shutil.copyfileobj(f,encoder.stdin)
-                path.unlink()
+            ahead=[]  # at most 2 × jobs blocks wait on disk, however slow the encoder or one block is
+            for block in blocks:
+                ahead.append(pool.submit(draw,block))
+                if len(ahead)>=2*a.jobs:feed(ahead.pop(0).result())
+            for job in ahead:feed(job.result())
         except RuntimeError as e:
             pool.shutdown(cancel_futures=True);encoder.kill();encoder.wait()
             sys.exit(f'Render failed at frames {e}.')

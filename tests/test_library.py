@@ -167,8 +167,12 @@ class StyleLibrary(unittest.TestCase):
 
 
 FAKE_RENDER = """#!/usr/bin/env python3
-import sys
+import glob, sys, time
 w, h, first, count = map(int, sys.argv[2:6])
+if SLOW and first == 0:
+    time.sleep(2)
+with open("../../waiting.log", "a") as log:
+    log.write(f"{len(glob.glob('../../.render-*/*.rgb'))}\\n")
 for f in range(first, first + count):
     if f >= FAIL:
         sys.exit(1)
@@ -177,13 +181,14 @@ for f in range(first, first + count):
 """
 
 
-def fake_study(tmp, fail_from=None, short_from=None):
+def fake_study(tmp, fail_from=None, short_from=None, slow_first=False):
     tmp = Path(tmp)
     (tmp / "tools").mkdir()
     shutil.copy(SKILL / "library/print_study.py", tmp / "tools/render.py")
     unit = tmp / "src/99"
     unit.mkdir(parents=True)
-    body = FAKE_RENDER.replace("FAIL", str(fail_from or 10**9)).replace("SHORT", str(short_from or 10**9))
+    body = (FAKE_RENDER.replace("FAIL", str(fail_from or 10**9)).replace("SHORT", str(short_from or 10**9))
+            .replace("SLOW", str(slow_first)))
     (unit / "render.src").write_text(body)
     (unit / "build.sh").write_text("cp render.src render\nchmod +x render\n")
     return tmp
@@ -230,6 +235,15 @@ class StudyPrinter(unittest.TestCase):
                 self.assertNotEqual(r.returncode, 0)
                 self.assertIn("Render failed at frames", r.stderr)
                 self.assertFalse(Path(tmp, "bad.mp4").exists())
+
+    def test_parallel_print_bounds_waiting_blocks(self):
+        # A slow first block must not let every later block pile up on disk.
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_study(tmp, slow_first=True)
+            r = print_study(tmp, "--frames", "144", "--output", "long.mp4", "--jobs", "2")
+            self.assertEqual(r.returncode, 0, r.stderr)
+            waiting = [int(n) for n in Path(tmp, "waiting.log").read_text().split()]
+            self.assertLessEqual(max(waiting), 4)
 
     def test_jobs_rejected_with_preview(self):
         with tempfile.TemporaryDirectory() as tmp:

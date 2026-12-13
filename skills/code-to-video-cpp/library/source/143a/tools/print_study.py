@@ -2,6 +2,7 @@
 """Rebuild a Style atlas example or encode one adapted C++ shot. Paths are relative to the extracted project."""
 import argparse, hashlib, json, os, re, shutil, subprocess as sp, tempfile, sys
 from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path as P
 
 # PORTABLE_STUDY_V2
@@ -17,6 +18,7 @@ p.add_argument('--frames',type=int,default=144,help='Frames to draw at 24 fps. U
 p.add_argument('--output',type=P,help='New MP4 for an adapted scene, relative to the project or absolute')
 p.add_argument('--title',help='Title for the new MP4. Defaults to the output stem.')
 p.add_argument('--solo',type=P,help='Compile one new C++20 file with its own main(width, height, first, count) command line')
+p.add_argument('--jobs',type=int,default=1,help='Scene processes to run at once. The film is the same for any number.')
 p.add_argument('--jobs',type=int,default=1,help='Scene processes to run at once. The film is the same for any number.')
 a=p.parse_args()
 if not re.fullmatch(r'\d{2,3}[a-d]',a.id):p.error('Use a study code such as 67a.')
@@ -34,6 +36,7 @@ if a.preview is not None:
 if (a.start or a.frames!=144 or a.title or (a.solo and not a.preview)) and not a.output:
     p.error('Choose a new MP4 with --output for an adapted shot.')
 if a.frames<1 or a.start<0 or a.start+a.frames>2147483647:p.error('Use a nonnegative start and positive frame count in range.')
+if a.jobs<1:p.error('Use a positive number of jobs.')
 if a.jobs<1:p.error('Use a positive number of jobs.')
 if not a.solo and a.start+a.frames>144:p.error('The studies span frames 0…143. Use --solo for an extended timeline.')
 W,H=a.width,a.width*9//16
@@ -93,12 +96,17 @@ with tempfile.TemporaryDirectory(dir=out.parent,prefix='.render-') as temp:
             with path.open('wb') as f:rc=sp.run(command(s,n),stdout=f,env=env,cwd=folder).returncode
             if rc or path.stat().st_size!=n*W*H*3:raise RuntimeError(f'{s}–{s+n-1}')
             return path
+        def feed(path):
+            with path.open('rb') as f:shutil.copyfileobj(f,encoder.stdin)
+            path.unlink()
         encoder=sp.Popen(encode,stdin=sp.PIPE)
         pool=ThreadPoolExecutor(a.jobs)
         try:
-            for path in pool.map(draw,blocks):
-                with path.open('rb') as f:shutil.copyfileobj(f,encoder.stdin)
-                path.unlink()
+            ahead=[]  # at most 2 × jobs blocks wait on disk, however slow the encoder or one block is
+            for block in blocks:
+                ahead.append(pool.submit(draw,block))
+                if len(ahead)>=2*a.jobs:feed(ahead.pop(0).result())
+            for job in ahead:feed(job.result())
         except RuntimeError as e:
             pool.shutdown(cancel_futures=True);encoder.kill();encoder.wait()
             sys.exit(f'Render failed at frames {e}.')
