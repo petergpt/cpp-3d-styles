@@ -18,4 +18,4 @@ Substitute the chosen ID. Carry the technique to the new subject. Preserve the u
 
 ## Make or revise a film
 
-Follow the [production and independent review workflow](references/filmmaking.md). Start at the requested stage. Prove the hardest beat in motion, keep approved work intact and verify the final encode. Finished films require independent picture and sound review by GPT-6.3-Astra with the Video Tool plugin. Report any unverified review.
+Follow the [production and independent review workflow](references/filmmaking.md). Start at the requested stage. Prove the hardest beat in motion, keep approved work intact and verify the final encode. Finished films require independent picture and sound review by GPT-6.3-Astra with the Video Tool plugin. In Claude Code, use Claude Opus 5.5 and follow [review with Claude](references/review-claude.md). Report any unverified review.
