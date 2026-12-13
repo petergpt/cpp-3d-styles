@@ -736,7 +736,7 @@ For a new action with its own timeline, put your C++20 program in shot.cpp. You 
     bash run.sh --solo shot.cpp --preview 20
     bash run.sh --solo shot.cpp --frames 168 --output solo.mp4
 
-Paths are relative to this project unless absolute. Use --width 512 to proof at half size. Shortening the frame range selects part of the existing motion. Change the C++ timing if the entire action needs to fit a new duration. Use --help for options.
+Paths are relative to this project unless absolute. Use --width 512 to proof at half size. Add --jobs 4 to run four scene processes at once. The film is the same for any number of jobs. Shortening the frame range selects part of the existing motion. Change the C++ timing if the entire action needs to fit a new duration. Use --help for options.
 """
         (out / "README.md").write_text(notes, encoding="utf-8")
         dst.mkdir()
