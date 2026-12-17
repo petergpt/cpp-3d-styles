@@ -11,7 +11,7 @@ The guard walks out and the light goes. One ear lifts in close-up. The painted h
 
 The cut removes 204 frames. The release and first bounce land at 3.00 and 3.68 seconds. All performances keep their original speed.
 
-The sound program plays the 114 second score and the rebuilt effects on the actors' original clock. The gallery tail bridges the cut to the ear. The hand takes over at the end of a quiet crossfade from 1.970 to 2.300 s. After that, sound and picture both read 8.500 seconds ahead of screen time.
+The sound program plays the 114-second score and the rebuilt effects on the actors' original clock. The gallery tail bridges the cut to the ear. The hand takes over at the end of a quiet crossfade from 1.970 to 2.300 s. After that, sound and picture both read 8.500 seconds ahead of screen time.
 
 A shared footfall table in `../sea/footfalls.hpp` drives the returning dog's four contacts. The wood of the frame gets two distinct steps. At 75.712 s a white paw touches carpet while the hind legs are still in the reflection. The same score motif and bounce return in the morning. The stop under the white paw ends the chase at 95.000 s.
 
