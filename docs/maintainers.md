@@ -4,7 +4,7 @@
 
 - **Browse and copy** — Open `index.html` in the complete [release](https://github.com/petergpt/cpp-3d-styles/releases/tag/v1.0.0). It runs locally, including the video, with no server. Keep the extracted folders together. Bookmarks are browser storage. Back them up with **Download bookmarks** before moving to another location or browser.
 - **Choose a look and work in C++** — The source checkout includes every recipe, still and build, with two sample films, 113 and 503. The command line needs Python 3.9 or later. No API key, model or media download is needed for lookup or extraction.
-- **Use the skill elsewhere** — Copy the entire [code-to-video-cpp directory](../skills/code-to-video-cpp) to your agent's skills directory. For Codex, that can be `~/.codex/skills/code-to-video-cpp`. Preserve any existing installation. Use the release copy for all the films, paired studies and teaching excerpts. The independent finished-film review step needs the reviewer and plugin described in [the skill](../skills/code-to-video-cpp/SKILL.md).
+- **Use the skill elsewhere** — Copy the entire [code-to-video-cpp directory](../skills/code-to-video-cpp) to your agent's skills directory. For Codex, that can be `~/.codex/skills/code-to-video-cpp`. For Claude Code, use `~/.claude/skills/code-to-video-cpp`. Preserve any existing installation. Use the release copy for all the films, paired studies and teaching excerpts. The independent finished-film review step needs the reviewer and plugin described in [the skill](../skills/code-to-video-cpp/SKILL.md).
 
 ## Render a frame yourself
 
