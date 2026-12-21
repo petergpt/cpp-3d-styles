@@ -1,0 +1,8 @@
+build/
+*.mp4
+*.csv
+*.png
+*.raw
+*.obj
+*.exe
+*.log

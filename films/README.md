@@ -11,6 +11,8 @@ The [630 style studies](https://cpp-3d-styles.petergostev.chatgpt.site/) are six
 
 Night Shift shares its [render tools](night-shift/tools/) and [optical finish](night-shift/common/) across the series. The other projects each build from their own directory. The [style library](../skills/code-to-video-cpp/library/) has a separate numbering system.
 
+The [motor arm study](nihss-motor-arm/README.md) reuses the Paris portrait in a wider shot and exports the arm joint positions for each frame. It builds on Windows.
+
 ## Licence
 
 The [MIT licence](LICENSE) covers the source and documentation here. For this grant, “Software” also includes the following original works, including copies distributed in GitHub Releases.
